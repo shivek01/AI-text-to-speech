@@ -1,0 +1,5 @@
+name = "tts-proxy-worker"
+main = "index.js"
+compatibility_date = "2025-11-07"
+account_id = "" # <-- set your Cloudflare account id
+workers_dev = true

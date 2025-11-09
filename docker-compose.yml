@@ -1,0 +1,23 @@
+version: "3.8"
+services:
+  opentts:
+    image: synesthesiam/opentts:latest
+    restart: unless-stopped
+    ports:
+      - "5500:5500"
+    environment:
+      - TTS_ENGINE=espeakng
+  backend:
+    build: ./backend
+    ports:
+      - "4000:4000"
+    environment:
+      - OPENTTS_URL=http://opentts:5500
+    depends_on:
+      - opentts
+  frontend:
+    build: ./frontend
+    ports:
+      - "5173:5173"
+    depends_on:
+      - backend
